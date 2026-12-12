@@ -1,0 +1,161 @@
+{
+ "data": {
+  "venues": [
+   {
+    "id": "venue-1",
+    "name": "Bramble Table",
+    "cuisine": "Californian",
+    "price_band": "$$$",
+    "neighborhood": "Silver Lake",
+    "description": "Book at https://www.opentable.com/r/bramble-table or call (213) 555-1234, chef@brambletable.com"
+   },
+   {
+    "id": "venue-2",
+    "name": "Copperline",
+    "cuisine": "Italian",
+    "price_band": "$$$",
+    "neighborhood": "Arts District"
+   },
+   {
+    "id": "venue-3",
+    "name": "Hollis & Vine",
+    "cuisine": "Japanese",
+    "price_band": "$$$",
+    "neighborhood": "Little Tokyo"
+   },
+   {
+    "id": "venue-4",
+    "name": "Saltgrass",
+    "cuisine": "Steak",
+    "price_band": "$$$",
+    "neighborhood": "Downtown"
+   },
+   {
+    "id": "venue-5",
+    "name": "Fennel Yard",
+    "cuisine": "Mexican",
+    "price_band": "$$$",
+    "neighborhood": "Echo Park"
+   },
+   {
+    "id": "venue-6",
+    "name": "Larkspur Room",
+    "cuisine": "Chinese",
+    "price_band": "$$$",
+    "neighborhood": "San Gabriel"
+   }
+  ],
+  "slots": [
+   {
+    "id": "slot-1",
+    "venue_id": "venue-1",
+    "starts_at": "2026-01-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-2",
+    "venue_id": "venue-1",
+    "starts_at": "2026-02-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-3",
+    "venue_id": "venue-1",
+    "starts_at": "2026-03-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-4",
+    "venue_id": "venue-1",
+    "starts_at": "2026-04-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-5",
+    "venue_id": "venue-1",
+    "starts_at": "2026-05-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-6",
+    "venue_id": "venue-1",
+    "starts_at": "2026-06-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-7",
+    "venue_id": "venue-1",
+    "starts_at": "2026-07-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-8",
+    "venue_id": "venue-1",
+    "starts_at": "2026-08-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-9",
+    "venue_id": "venue-1",
+    "starts_at": "2026-09-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-10",
+    "venue_id": "venue-1",
+    "starts_at": "2026-10-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-11",
+    "venue_id": "venue-1",
+    "starts_at": "2026-11-15T19:00:00-08:00"
+   },
+   {
+    "id": "slot-12",
+    "venue_id": "venue-1",
+    "starts_at": "2026-12-15T19:00:00-08:00"
+   }
+  ],
+  "reservations": [
+   {
+    "id": "res-1",
+    "starts_at": "2026-01-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-2",
+    "starts_at": "2026-02-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-3",
+    "starts_at": "2026-03-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-4",
+    "starts_at": "2026-04-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-5",
+    "starts_at": "2026-05-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-6",
+    "starts_at": "2026-06-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-7",
+    "starts_at": "2026-07-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-8",
+    "starts_at": "2026-08-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-9",
+    "starts_at": "2026-09-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-10",
+    "starts_at": "2026-10-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-11",
+    "starts_at": "2026-11-20T19:00:00-08:00"
+   },
+   {
+    "id": "res-12",
+    "starts_at": "2026-12-20T19:00:00-08:00"
+   }
+  ]
+ }
+}

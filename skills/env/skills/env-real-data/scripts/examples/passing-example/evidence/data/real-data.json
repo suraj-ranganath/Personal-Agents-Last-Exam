@@ -1,0 +1,147 @@
+{
+  "schema": "pale.real-data.v1",
+  "app": "example-dining",
+  "timezone": "America/Los_Angeles",
+  "product": "OpenTable",
+  "seed_files": [
+    "fixtures/evaluation.json"
+  ],
+  "labels": "evidence/data/labels.json",
+  "kinds": [
+    {
+      "kind": "venues",
+      "path": "data.venues",
+      "id_field": "id",
+      "date_field": null,
+      "public": true,
+      "catalogue": true,
+      "filters": [
+        "cuisine",
+        "price_band",
+        "neighborhood"
+      ],
+      "distribution_fields": [
+        "cuisine",
+        "price_band"
+      ],
+      "text_fields": [
+        "description"
+      ],
+      "text_policy": "rewritten",
+      "picture_fields": [
+        "photo"
+      ],
+      "identifying_fields": [
+        "name",
+        "phone",
+        "url"
+      ]
+    },
+    {
+      "kind": "slots",
+      "path": "data.slots",
+      "time_sensitive": true,
+      "id_field": "id",
+      "date_field": "starts_at",
+      "public": true
+    },
+    {
+      "kind": "reservations",
+      "path": "data.reservations",
+      "id_field": "id",
+      "date_field": "starts_at",
+      "public": false,
+      "reason": "the diner's own bookings; the product never publishes them",
+      "people_fields": [
+        "guest_names"
+      ],
+      "people": "invented"
+    }
+  ],
+  "local_collection": [
+    {
+      "kind": "venues",
+      "records": 1240,
+      "pages": 6,
+      "raw_files": 6,
+      "raw_bytes": 32384,
+      "raw_list_sha256": "ea2488e6a57778b5b516dc514c51bfd6f5ffc1f84baa7c1e5b91a9547cf46f83",
+      "by_source": {
+        "ot-la": 1240
+      },
+      "by_month": {
+        "2026-11": 62,
+        "2026-12": 1178
+      },
+      "dates": [
+        "2026-11-20",
+        "2026-12-08"
+      ]
+    },
+    {
+      "kind": "slots",
+      "records": 600,
+      "pages": 6,
+      "raw_files": 6,
+      "raw_bytes": 32384,
+      "raw_list_sha256": "ea2488e6a57778b5b516dc514c51bfd6f5ffc1f84baa7c1e5b91a9547cf46f83",
+      "by_source": {
+        "ot-la": 600
+      },
+      "by_month": {
+        "2026-11": 200,
+        "2026-12": 200,
+        "2027-01": 200
+      },
+      "dates": [
+        "2026-12-08"
+      ]
+    }
+  ],
+  "selection": "100 restaurants: the 20 most-booked in each of five neighbourhoods on 2026-12-08, every cuisine with at least five.",
+  "product_counts": [
+    {
+      "kind": "venues",
+      "query": "Los Angeles, 2026-12-08 19:00, 2 people",
+      "count": 667,
+      "captured": "2026-12-08"
+    }
+  ],
+  "leak_scan": {
+    "run_at": "2026-12-11",
+    "terms": 3720,
+    "hits": 0,
+    "covers": [
+      "name",
+      "phone",
+      "url"
+    ]
+  },
+  "note": "Sources (URL, licence, collection.collected_at) are declared once, in contribution/dataset.json; this file refers to them by source_id.",
+  "clocks": {
+    "fixtures/evaluation.json": "2026-12-08T19:00:00-08:00"
+  },
+  "product_domains": [
+    "opentable.com",
+    "otstatic.com"
+  ],
+  "pictures": {
+    "policy": "CC0 food and interior photographs matched by cuisine; no product photographs redistributed",
+    "licence": "CC0-1.0"
+  },
+  "local_distributions": {
+    "venues": {
+      "cuisine": {
+        "Californian": 248,
+        "Italian": 248,
+        "Japanese": 248,
+        "Mexican": 248,
+        "Chinese": 248
+      },
+      "price_band": {
+        "$$": 620,
+        "$$$": 620
+      }
+    }
+  }
+}

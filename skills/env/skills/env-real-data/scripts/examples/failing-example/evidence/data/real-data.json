@@ -1,0 +1,79 @@
+{
+  "schema": "pale.real-data.v1",
+  "app": "example-dining",
+  "timezone": "America/Los_Angeles",
+  "product": "OpenTable",
+  "seed_files": [
+    "fixtures/evaluation.json"
+  ],
+  "labels": "evidence/data/labels.json",
+  "kinds": [
+    {
+      "kind": "venues",
+      "path": "data.venues",
+      "id_field": "id",
+      "date_field": null,
+      "public": true,
+      "catalogue": true,
+      "filters": [
+        "cuisine",
+        "price_band",
+        "neighborhood"
+      ],
+      "distribution_fields": [
+        "cuisine",
+        "price_band"
+      ],
+      "text_fields": [
+        "description"
+      ],
+      "text_policy": "rewritten",
+      "picture_fields": [
+        "photo"
+      ]
+    },
+    {
+      "kind": "slots",
+      "path": "data.slots",
+      "time_sensitive": true,
+      "id_field": "id",
+      "date_field": "starts_at",
+      "public": true
+    },
+    {
+      "kind": "reservations",
+      "path": "data.reservations",
+      "id_field": "id",
+      "date_field": "starts_at",
+      "public": false,
+      "reason": "the diner's own bookings; the product never publishes them",
+      "people_fields": [
+        "guest_names"
+      ],
+      "people": "invented"
+    }
+  ],
+  "local_collection": [],
+  "selection": "",
+  "product_counts": [
+    {
+      "kind": "venues",
+      "query": "Los Angeles, 2026-12-08 19:00, 2 people",
+      "count": 667,
+      "captured": "2026-12-08"
+    }
+  ],
+  "leak_scan": {},
+  "note": "Sources (URL, licence, collection.collected_at) are declared once, in contribution/dataset.json; this file refers to them by source_id.",
+  "clocks": {
+    "fixtures/evaluation.json": "2027-01-01T00:00:00-08:00"
+  },
+  "product_domains": [
+    "opentable.com",
+    "otstatic.com"
+  ],
+  "pictures": {
+    "policy": "CC0 food and interior photographs matched by cuisine; no product photographs redistributed",
+    "licence": "CC0-1.0"
+  }
+}

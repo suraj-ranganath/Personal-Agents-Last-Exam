@@ -1,0 +1,29 @@
+name: Environment real-data skill tests
+
+on:
+  pull_request:
+    paths:
+      - 'skills/env/skills/env-real-data/**'
+      - 'tests/test_env_real_data*.py'
+      - '.github/workflows/env-real-data.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'skills/env/skills/env-real-data/**'
+      - 'tests/test_env_real_data*.py'
+      - '.github/workflows/env-real-data.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  real-data-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run the check, the statistics helper and the report on the examples
+        run: python3 -m unittest discover -s tests -p 'test_env_real_data*.py' -v

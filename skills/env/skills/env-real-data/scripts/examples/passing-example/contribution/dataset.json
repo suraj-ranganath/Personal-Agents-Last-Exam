@@ -1,0 +1,28 @@
+{
+ "schema_version": "pale.dataset.v1",
+ "sources": [
+  {
+   "source_id": "ot-la",
+   "kind": "collected",
+   "description": "OpenTable Los Angeles listing and restaurant pages",
+   "uri": null,
+   "license": "facts only",
+   "usage": "review_required",
+   "collection": {
+    "method": "browser saves",
+    "collected_at": "2026-12-08T20:00:00Z"
+   },
+   "generation": null
+  },
+  {
+   "source_id": "generated",
+   "kind": "synthetic",
+   "description": "account records",
+   "uri": null,
+   "license": "CC0-1.0",
+   "usage": "permitted",
+   "collection": null,
+   "generation": null
+  }
+ ]
+}

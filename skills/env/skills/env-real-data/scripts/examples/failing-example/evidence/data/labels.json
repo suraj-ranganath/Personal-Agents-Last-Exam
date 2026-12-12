@@ -1,0 +1,98 @@
+{
+ "venue-1": {
+  "label": "synthetic",
+  "reason": "invented for the plan"
+ },
+ "venue-2": {
+  "label": "synthetic",
+  "reason": "invented for the plan"
+ },
+ "venue-3": {
+  "label": "synthetic",
+  "reason": "invented for the plan"
+ },
+ "venue-4": {
+  "label": "synthetic",
+  "reason": "invented for the plan"
+ },
+ "venue-5": {
+  "label": "synthetic",
+  "reason": "invented for the plan"
+ },
+ "venue-6": {
+  "label": "synthetic",
+  "reason": "invented for the plan"
+ },
+ "slot-1": {
+  "label": "synthetic"
+ },
+ "slot-2": {
+  "label": "synthetic"
+ },
+ "slot-3": {
+  "label": "synthetic"
+ },
+ "slot-4": {
+  "label": "synthetic"
+ },
+ "slot-5": {
+  "label": "synthetic"
+ },
+ "slot-6": {
+  "label": "synthetic"
+ },
+ "slot-7": {
+  "label": "synthetic"
+ },
+ "slot-8": {
+  "label": "synthetic"
+ },
+ "slot-9": {
+  "label": "synthetic"
+ },
+ "slot-10": {
+  "label": "synthetic"
+ },
+ "slot-11": {
+  "label": "synthetic"
+ },
+ "slot-12": {
+  "label": "synthetic"
+ },
+ "res-1": {
+  "label": "synthetic"
+ },
+ "res-2": {
+  "label": "synthetic"
+ },
+ "res-3": {
+  "label": "synthetic"
+ },
+ "res-4": {
+  "label": "synthetic"
+ },
+ "res-5": {
+  "label": "synthetic"
+ },
+ "res-6": {
+  "label": "synthetic"
+ },
+ "res-7": {
+  "label": "synthetic"
+ },
+ "res-8": {
+  "label": "synthetic"
+ },
+ "res-9": {
+  "label": "synthetic"
+ },
+ "res-10": {
+  "label": "synthetic"
+ },
+ "res-11": {
+  "label": "synthetic"
+ },
+ "res-12": {
+  "label": "synthetic"
+ }
+}

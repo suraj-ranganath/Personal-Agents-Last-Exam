@@ -1,0 +1,15 @@
+{
+ "schema_version": "pale.dataset.v1",
+ "sources": [
+  {
+   "source_id": "generated",
+   "kind": "synthetic",
+   "description": "all generated",
+   "uri": null,
+   "license": "CC0-1.0",
+   "usage": "permitted",
+   "collection": null,
+   "generation": null
+  }
+ ]
+}
