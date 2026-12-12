@@ -1,0 +1,4 @@
+{
+  "read": { "name": "freshcart.preview", "args": {} },
+  "write": { "name": "freshcart.payments.select", "args": { "payment_method_id": "pm-demo" } }
+}

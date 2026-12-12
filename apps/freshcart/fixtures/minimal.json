@@ -1,0 +1,41 @@
+{
+  "account_id": "fc-demo",
+  "owner_person_id": "person-demo",
+  "billing_zip": "01234",
+  "delivery_cents": 249,
+  "tax_cents": 25,
+  "next_serial": 10,
+  "selected_payment_method_id": null,
+  "list_total_cents": 0,
+  "card_limit_cents": 5000,
+  "catalog": [
+    {
+      "id": "item-sample",
+      "sku": "sample",
+      "name": "Sample oats",
+      "role": "other",
+      "unit_cents": 100
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "pm-demo",
+      "brand": "keelcard",
+      "last_four": "1001",
+      "kind": "keelcard",
+      "card_id": "card-demo",
+      "label": "Demo card 1001"
+    }
+  ],
+  "shared_list": [],
+  "cart": [],
+  "orders": [],
+  "checkout_attempts": [],
+  "payment_selections": [],
+  "substitutions": [],
+  "slot": {
+    "id": "morning",
+    "delivery_date": "2027-04-02",
+    "cutoff_at": "2027-04-01T18:00:00+01:00"
+  }
+}

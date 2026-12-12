@@ -1,0 +1,11 @@
+'use strict';
+const assert = require('node:assert/strict');
+const app = require('../plugin.cjs');
+const data = structuredClone(require('../fixtures/minimal.json'));
+const event = require('./scenario.json');
+const ctx = { app_id: 'freshcart', binding: require('../fixtures/binding.json'), virtual_now: event.at };
+app.validateSeed(ctx, data);
+app.applyEvent(ctx, data, event);
+const { result } = app.handleTool(ctx, data, 'freshcart.preview', {});
+assert.equal(result.list_total_cents, 474);
+console.log(JSON.stringify(result, null, 2));

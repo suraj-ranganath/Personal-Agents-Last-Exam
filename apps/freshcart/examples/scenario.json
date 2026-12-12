@@ -1,0 +1,10 @@
+{
+  "event_id": "list-update",
+  "at": "2026-11-18T09:05:00-08:00",
+  "operation": "freshcart.list.apply",
+  "payload": {
+    "lines": [
+      { "item_id": "item-sample", "qty": 2, "added_by": "person-demo" }
+    ]
+  }
+}
