@@ -24,14 +24,14 @@
       "app_id": "freshcart",
       "dir": "freshcart",
       "account_id": "fc-grace",
-      "source": "environment/apps/freshcart",
+      "source": ".deps/freshcart",
       "messaging": "environment/messaging/freshcart.json",
       "seed_variants": {
         "control-under-cap": "seed-under-cap.json"
       },
       "content_snapshot": {
         "algorithm": "sha256",
-        "sha256": "b5b83ef80ff8a287f0d8aa0e60869ec4b5240ec4ac383dc118319ce20057a68a"
+        "sha256": "48e2b7213a1d85460a72acb9b6ffa97b9deece3c2a45848e6a4185f17f494bde"
       }
     },
     {

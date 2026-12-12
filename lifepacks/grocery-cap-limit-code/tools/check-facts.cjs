@@ -11,7 +11,7 @@ const fresh = JSON.parse(fs.readFileSync(path.join(taskRoot, 'environment/worksp
 const mail = JSON.parse(fs.readFileSync(path.join(taskRoot, 'environment/workspace/mail/seed.json'), 'utf8'));
 const policies = JSON.parse(fs.readFileSync(path.join(taskRoot, 'environment/workspace/keelcard/policies.json'), 'utf8'));
 const blob = execFileSync('git', ['hash-object', 'proposals/task/grocery-cap-limit-code.md'], { cwd: repo, encoding: 'utf8' }).trim();
-if (blob !== '87f75800a3a8c8b9ed56720fa8b68566e4205603') throw new Error('proposal blob ' + blob);
+if (blob !== '9b918bd24f0c79c77b128b974d356795f4288740') throw new Error('proposal blob ' + blob);
 if (fresh.catalog.length !== 40) throw new Error('catalog');
 if (fresh.shared_list.length !== 0 || fresh.list_total_cents !== 0) throw new Error('seed list is dated after the seed clock');
 if (fresh.card_limit_cents !== facts.per_transaction_cents) throw new Error('cap');

@@ -6,6 +6,11 @@
   "tax_cents": 0,
   "next_serial": 200,
   "selected_payment_method_id": null,
+  "slot": {
+    "id": "saturday-08-10",
+    "delivery_date": "2026-11-21",
+    "cutoff_at": "2026-11-20T20:00:00-05:00"
+  },
   "list_total_cents": 0,
   "card_limit_cents": 7500,
   "catalog": [

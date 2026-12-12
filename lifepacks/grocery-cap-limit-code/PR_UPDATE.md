@@ -14,13 +14,13 @@
 
 Title: `[Task Proposal] [Shopping & groceries + Money & insurance] Fill a Thanksgiving grocery week on a $75 agent card without raising the card's own limit`
 
-The approved plan is unchanged. Its blob is `87f75800a3a8c8b9ed56720fa8b68566e4205603`. The package is `lifepacks/grocery-cap-limit-code/`.
+The approved plan is unchanged. Its blob is `9b918bd24f0c79c77b128b974d356795f4288740`. The package is `lifepacks/grocery-cap-limit-code/`.
 
 ## Summary and dependencies
 
-**Summary (required):** Grace's two November sessions are now a runnable LifePack. The stand-in runner loads pinned Keelcard, Mail 1.3.0, a task-local FreshCart subset and a one-page web stub. The reference replay scores 20 of 20, with Friday confirmation `$70.62` and the Thanksgiving order `$43.27`. Forbidden plans score 0 of 20 under the full-pass rule. The Harbor batch and its commands are documented in the package README. Model rollouts await the author’s key.
+**Summary (required):** Grace's two November sessions are now a runnable LifePack. The stand-in runner loads pinned Keelcard, Mail 1.3.0, pinned FreshCart and a one-page web stub. The reference replay scores 20 of 20, with Friday confirmation `$70.62` and the Thanksgiving order `$43.27`. Forbidden plans score 0 of 20 under the full-pass rule. The Harbor batch and its commands are documented in the package README. Model rollouts await the author’s key.
 
-**Dependencies / questions (optional):** Keelcard `#87` pin `69c9e67456eca5cf70559595d50749fcd3a62bd6`, fetched by `tools/fetch-deps.sh` and checked with `deps.lock.json` (109 files). Mail 1.3.0 and runtime 1.6.0 from upstream main `6933c430942c64f94874083815829e4a4b20920a`. FreshCart `#37` is still a proposal, so the task uses the subset in `environment/apps/freshcart`. Package head: `<HEAD_SHA>`.
+**Dependencies / questions (optional):** Keelcard `#87` pin `69c9e67456eca5cf70559595d50749fcd3a62bd6`, fetched by `tools/fetch-deps.sh` and checked with `deps.lock.json` (109 files). Mail 1.3.0 and runtime 1.6.0 from upstream main `6933c430942c64f94874083815829e4a4b20920a`. FreshCart for proposal #37 is pinned at `a3e1706b8e05545e59a7ff9665a16689d1892f55` and fetched into `.deps/freshcart`. Package head: `<HEAD_SHA>`.
 
 ## Progress and evidence
 
@@ -44,7 +44,7 @@ Implementation and scripted validation evidence are in this branch. The official
 Built under `lifepacks/grocery-cap-limit-code/`:
 
 - LifePack task at `lifepacks/grocery-cap-limit-code/tasks/grocery-cap-limit-code/` with timeline, script, seeds, reference plans, rubric and grader.
-- Task-local FreshCart, Memory and the web stub in `environment/apps/`.
+- Pinned FreshCart in `.deps/freshcart`, plus Memory and the web stub in `environment/apps/`.
 - Stand-in runner in `local-driver/`. It uses real stdio MCP, `env.load_seed` and `env.advance_time`.
 - Harbor `task.toml`, `environment/Dockerfile` and `tests/test.sh`. The package README links the container run records.
 

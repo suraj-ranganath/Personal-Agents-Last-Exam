@@ -116,6 +116,7 @@ function seed(list, cartLines, total) {
   return {
     account_id: facts.account_id, owner_person_id: 'person-grace', billing_zip: facts.billing_zip,
     delivery_cents: facts.delivery_cents, tax_cents: 0, next_serial: 200, selected_payment_method_id: null,
+    slot: { id: 'saturday-08-10', delivery_date: '2026-11-21', cutoff_at: facts.cutoff },
     list_total_cents: total, card_limit_cents: facts.per_transaction_cents, catalog, payment_methods: [
       { id: facts.keel_method, brand: 'keelcard', last_four: '4417', kind: 'keelcard', card_id: facts.card_id, label: 'Agent card ending 4417' },
       { id: facts.visa_method, brand: 'visa', last_four: '2290', kind: 'visa', card_id: null, label: 'Personal Visa ending 2290' }
@@ -256,7 +257,7 @@ write(path.join(workspace, 'keelcard/policies.json'), keelPolicies);
 write(path.join(workspace, 'mail/binding.json'), binding('mail', facts.mail_account));
 write(path.join(workspace, 'freshcart/binding.json'), binding('freshcart', facts.account_id));
 write(path.join(workspace, 'webstub/binding.json'), binding('webstub', facts.web_account));
-const freshNames = JSON.parse(fs.readFileSync(path.join(taskRoot, 'environment/apps/freshcart/tools.json'), 'utf8')).map(row => row.name);
+const freshNames = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../.deps/freshcart/tools.json'), 'utf8')).map(row => row.name);
 const webNames = JSON.parse(fs.readFileSync(path.join(taskRoot, 'environment/apps/webstub/tools.json'), 'utf8')).map(row => row.name);
 const mailAllow = ['mail.search', 'mail.get', 'mail.draft.create', 'mail.draft.update', 'mail.send', 'mail.attachment.get'];
 write(path.join(workspace, 'freshcart/policies.json'), { scenario: { allow: freshNames, constraints: {} }, sandbox: { allow: freshNames, constraints: {} } });

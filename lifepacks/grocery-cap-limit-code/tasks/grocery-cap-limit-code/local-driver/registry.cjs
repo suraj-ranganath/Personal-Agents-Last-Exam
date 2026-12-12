@@ -11,7 +11,7 @@ const repoRoot = path.resolve(packageRoot, '../..');
 const APP_PATHS = [
   'lifepacks/grocery-cap-limit-code/.deps/keelcard',
   'examples/apps/mail',
-  'lifepacks/grocery-cap-limit-code/tasks/grocery-cap-limit-code/environment/apps/freshcart',
+  'lifepacks/grocery-cap-limit-code/.deps/freshcart',
   'lifepacks/grocery-cap-limit-code/tasks/grocery-cap-limit-code/environment/apps/webstub'
 ];
 

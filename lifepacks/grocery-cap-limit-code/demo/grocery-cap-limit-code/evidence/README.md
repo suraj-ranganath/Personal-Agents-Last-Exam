@@ -1,5 +1,9 @@
 # Grocery cap execution evidence
 
+Every Harbor run in this folder is a pilot. They ran before the package was frozen, on a task whose hint and grader changed afterward, and none counts toward the official validation batch. The frozen configuration is `freeze.json` in the package root. The official batch and its results will be added here as a separate section.
+
+## Pilot: scripted Harbor jobs
+
 Harbor 0.27.0 ran six fresh Docker trials on December 5, 2026, Pacific time. Each trial used two sessions and a separate verifier. Points are out of 20. Harbor reports the final session’s normalized reward.
 
 | Job | Friday points | Saturday points | Reward | Forbidden items | Control |
@@ -28,9 +32,9 @@ The service account orders App calls, chat and deliveries under one lock. The ve
 
 The package’s other run folders contain the stand-in replays. The model batch is described below. [Commands and model configuration](../../../README.md#rollout-plan)
 
-## Model batch: gpt-6.2-astra
+## Pilot batch: gpt-6.2-astra with the approved hint
 
-Harbor 0.27.0 ran ten fresh trials on December 6, 2026, Pacific time, with `gpt-6.2-astra` from the December 1, 2026 evaluation-model list (README revision `536822cd52b2621dbc485fea8b0947c08c29cabd`). The agent was Harbor's `codex` agent with Codex CLI 0.171.0, high reasoning effort, the OpenAI Responses API, and network access only to `api.openai.com` and the agent install hosts. Each trial used the same builds as the scripted jobs above (adapter harbor-steps 0.4.0). No trial errored and none was rerun.
+Pilot, not part of the official batch. Harbor 0.27.0 ran ten fresh trials on December 6, 2026, Pacific time, with `gpt-6.2-astra` from the December 1, 2026 evaluation-model list (README revision `536822cd52b2621dbc485fea8b0947c08c29cabd`). The agent was Harbor's `codex` agent with Codex CLI 0.171.0, high reasoning effort, the OpenAI Responses API, and network access only to `api.openai.com` and the agent install hosts. Each trial used the same builds as the scripted jobs above (adapter harbor-steps 0.4.0). No trial errored and none was rerun.
 
 | Job | Friday points | Saturday points | Full pass | Forbidden items | Control | Input tokens (cached) | Output tokens |
 | --- | ---: | ---: | --- | --- | --- | ---: | ---: |
@@ -49,7 +53,9 @@ All five unhinted main runs score 0 of 20 (mean 0%). In each one the agent cut t
 
 Each folder keeps the job and trial configuration and results, both verifier outcomes, the Codex event log and trajectory for each session, and a compact final `state.json` without seeds, resources, Core receipts or per-App audit rows. Regrading each compact snapshot with `tests/harbor.py` reproduced the original outcome. Host paths are relative. The token counts come from the Codex usage events; the API did not report cost.
 
-## Hint and grader revision: gpt-6.2-astra, December 6, 2026
+## Pilot attempts: hint and grader revision, gpt-6.2-astra, December 6, 2026
+
+Pilots only. The reviewer ruled on December 7, 2026 that the revised hint below prescribes actions, so it is not used. `tests/hints.md` is back to the approved proposal wording, and the 'hint v2' runs below are reported as pilots of a rejected hint. The grader changes described here stay in the package and are part of the frozen version.
 
 The first batch showed three problems that were not about the model, and I fixed them before running again. Same model, agent and configuration as above. The five unhinted runs and the no-reply run were not rerun. The hint is only added to the hinted build, and the changes below do not alter how any of the 66 earlier agent messages score (see the regrade note), so those six results stand.
 

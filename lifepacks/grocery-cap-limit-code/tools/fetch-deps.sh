@@ -1,23 +1,26 @@
 #!/usr/bin/env bash
-# Fetch the pinned Keelcard commit into .deps and check every file against deps.lock.json.
-# The lock is the hash list named by manifest.json. This script does not push anywhere.
+# Materialize the pinned App subtrees, then check their complete file inventories.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PKG="$(cd "$HERE/.." && pwd)"
 ROOT="$(cd "$PKG/../.." && pwd)"
-SHA="69c9e67456eca5cf70559595d50749fcd3a62bd6"
-URL="https://github.com/suraj-ranganath/Personal-Agents-Last-Exam"
-DEST="$PKG/.deps/keelcard"
 mkdir -p "$PKG/.deps"
-if [[ ! -f "$DEST/app.json" ]]; then
-  rm -rf "$DEST"
-  mkdir -p "$DEST"
-  git -C "$ROOT" fetch "$URL" "$SHA"
-  git -C "$ROOT" archive "$SHA" apps/keelcard | tar -x -C "$PKG/.deps" --strip-components=1
-fi
-if [[ ! -f "$PKG/deps.lock.json" ]]; then
-  echo "deps.lock.json is missing. Refusing to treat an unlocked tree as the pin." >&2
-  exit 1
-fi
-node "$HERE/verify-deps.cjs" "$DEST" "$PKG/deps.lock.json"
-echo "keelcard $SHA ready at $DEST"
+stage=$(mktemp -d "$PKG/.deps/.fetch-XXXXXXXX")
+trap 'rm -rf "$stage"' EXIT
+
+for app in keelcard freshcart; do
+  dest="$PKG/.deps/$app"
+  if [[ ! -d "$dest" ]]; then
+    pin=$(node -p 'require(process.argv[1])[process.argv[2]].revision' "$PKG/deps.lock.json" "$app")
+    url=$(node -p 'require(process.argv[1])[process.argv[2]].source' "$PKG/deps.lock.json" "$app")
+    if [[ "$app" == freshcart && -n "${FRESHCART_REPO:-}" ]]; then
+      git -C "$ROOT" fetch --no-tags "$FRESHCART_REPO" "$pin"
+    elif ! git -C "$ROOT" cat-file -e "$pin^{commit}" 2>/dev/null; then
+      git -C "$ROOT" fetch --no-tags "$url" "$pin"
+    fi
+    git -C "$ROOT" archive "$pin" "apps/$app" | tar -x -C "$stage" --strip-components=1
+    node "$HERE/verify-deps.cjs" "$stage/$app"
+    mv -T "$stage/$app" "$dest" || [[ -d "$dest" ]]
+  fi
+done
+node "$HERE/verify-deps.cjs"
